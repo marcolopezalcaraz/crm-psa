@@ -1,0 +1,103 @@
+name: crm-rbpy
+
+x-app-environment: &app-environment
+  APP_ENV: ${APP_ENV:-production}
+  APP_DEBUG: ${APP_DEBUG:-false}
+  APP_TIMEZONE: ${APP_TIMEZONE:-America/Asuncion}
+  CRM_PUBLIC_URL: ${CRM_PUBLIC_URL:-http://localhost:8082}
+  TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-false}
+  SESSION_IDLE_TIMEOUT: ${SESSION_IDLE_TIMEOUT:-3600}
+  APP_SOURCE_URL: ${APP_SOURCE_URL:-https://github.com/marcolopezalcaraz/crm-psa}
+  APP_SOURCE_ACCESS_URL: ${APP_SOURCE_ACCESS_URL:-https://github.com/marcolopezalcaraz/crm-psa}
+  DB_HOST: db
+  DB_PORT: 3306
+  DB_NAME: ${DB_NAME:-rbpy}
+  DB_USER: ${DB_USER:-rbpy_app}
+  DB_PASS: ${DB_PASS:?Defina DB_PASS en .env.docker}
+  SASYF_ENABLED: ${SASYF_ENABLED:-true}
+  SASYF_EVALUATION_MODE: ${SASYF_EVALUATION_MODE:-true}
+  SASYF_ON_REQUEST_MODE: ${SASYF_ON_REQUEST_MODE:-false}
+  SASYF_DSN: ${SASYF_DSN:-yml_casco}
+  SASYF_USER: ${SASYF_USER:?Defina SASYF_USER en .env.docker}
+  SASYF_PASS: ${SASYF_PASS:?Defina SASYF_PASS en .env.docker}
+  SQLANY17: /opt/sqlanywhere17
+  LD_LIBRARY_PATH: /opt/sqlanywhere17/lib64
+  ODBCINI: /etc/odbc/sasyf.ini
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_SECURE: ${SMTP_SECURE:-ssl}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+  SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Russell Bedford Paraguay - App}
+  SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
+  SMTP_TIMEOUT: ${SMTP_TIMEOUT:-15}
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment: *app-environment
+    ports:
+      - "${APP_HTTP_PORT:-8082}:80"
+    volumes:
+      - crm_private:/var/www/html/storage/private
+      - crm_tutorials:/var/www/html/storage/media/tutoriales
+      - crm_logs:/var/www/html/logs
+      - crm_sessions:/var/lib/php/sessions
+      - ${SASYF_CLIENT_DIR:?Defina SASYF_CLIENT_DIR en .env.docker}:/opt/sqlanywhere17:ro
+      - ${SASYF_ODBC_INI:?Defina SASYF_ODBC_INI en .env.docker}:/etc/odbc/sasyf.ini:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1/acceso"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["cron", "-f"]
+    environment: *app-environment
+    volumes:
+      - crm_private:/var/www/html/storage/private
+      - crm_tutorials:/var/www/html/storage/media/tutoriales
+      - crm_logs:/var/www/html/logs
+      - ${SASYF_CLIENT_DIR:?Defina SASYF_CLIENT_DIR en .env.docker}:/opt/sqlanywhere17:ro
+      - ${SASYF_ODBC_INI:?Defina SASYF_ODBC_INI en .env.docker}:/etc/odbc/sasyf.ini:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-rbpy}
+      MARIADB_USER: ${DB_USER:-rbpy_app}
+      MARIADB_PASSWORD: ${DB_PASS:?Defina DB_PASS en .env.docker}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:?Defina DB_ROOT_PASS en .env.docker}
+      TZ: ${APP_TIMEZONE:-America/Asuncion}
+    volumes:
+      - crm_db:/var/lib/mysql
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  crm_db:
+  crm_private:
+  crm_tutorials:
+  crm_logs:
+  crm_sessions:

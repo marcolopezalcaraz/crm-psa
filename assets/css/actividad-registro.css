@@ -1,0 +1,18 @@
+body.actividad-registro-modal #accordionSidebar,
+body.actividad-registro-modal .topbar,
+body.actividad-registro-modal footer,
+body.actividad-registro-modal .scroll-to-top,
+body.actividad-registro-modal .container-fluid > .d-sm-flex {
+    display: none !important;
+}
+
+body.actividad-registro-modal #content-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+body.actividad-registro-modal .container-fluid {
+    padding: 1rem !important;
+}
+
+body.actividad-registro-modal { background: #fff; }

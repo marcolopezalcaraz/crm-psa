@@ -1,0 +1,89 @@
+/* Estilos personalizados para FullCalendar */
+.fc-event {
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fc-event:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+.fc-event-primary {
+    background-color: #00aed2 !important;
+    border-color: #00aed2 !important;
+}
+
+.fc-event-success {
+    background-color: #324693 !important;
+    border-color: #324693 !important;
+}
+
+.fc-event-info {
+    background-color: #945295 !important;
+    border-color: #945295 !important;
+}
+
+.fc-event-warning {
+    background-color: #eb9326 !important;
+    border-color: #eb9326 !important;
+}
+
+.fc-toolbar-title {
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+}
+
+.fc-button-primary {
+    background-color: #00aed2 !important;
+    border-color: #00aed2 !important;
+}
+
+.fc-button-primary:hover {
+    background-color: #008ba3 !important;
+    border-color: #008ba3 !important;
+}
+
+.fc-button-primary:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 174, 210, 0.25) !important;
+}
+
+.fc-daygrid-day.fc-day-today {
+    background-color: rgba(0, 174, 210, 0.1) !important;
+}
+
+.fc-event-title {
+    font-weight: 600;
+}
+
+.fc-event-time {
+    font-weight: 500;
+}
+
+/* Modal personalizado para detalles del evento */
+.event-modal .modal-header {
+    background: linear-gradient(135deg, #00aed2, #324693);
+    color: white;
+}
+
+.event-modal .modal-title {
+    font-weight: 600;
+}
+
+.event-detail {
+    margin-bottom: 15px;
+}
+
+.event-detail label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.event-detail p {
+    margin-bottom: 0;
+    color: #666;
+}

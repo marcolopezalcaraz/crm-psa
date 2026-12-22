@@ -1,0 +1,4 @@
+<?php
+final class ContactoRoutes{
+ public static function dashboard(array $q=[]):string{return self::u('/contactos','contactos-dashboard.php',$q);} public static function nuevo(array $q=[]):string{return self::u('/contactos/nuevo','contactos-agregar.php',$q);} public static function editar(int $id,array $q=[]):string{return self::u('/contactos/editar','contactos-editar.php',['id'=>$id]+$q);} public static function eliminar(int $id,array $q=[]):string{return self::u('/contactos/eliminar','contactos-eliminar.php',['id'=>$id]+$q);} public static function guardar():string{return self::u('/contactos/guardar','contactos_insertar.php');} public static function actualizar():string{return self::u('/contactos/actualizar','contactos_actualizar.php');} public static function entidad():string{return self::u('/contactos/entidad','get_contactos_entidad.php');}
+ private static function u(string $c,string $l,array $q=[]):string{$p=$c;return $q?$p.'?'.http_build_query($q):$p;}}

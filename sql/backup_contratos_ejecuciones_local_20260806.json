@@ -1,0 +1,32 @@
+{
+    "fecha": "2026-08-06T18:01:31-04:00",
+    "ejecuciones": [
+        {
+            "id": 4,
+            "contrato_id": 1360,
+            "titulo": "prueba",
+            "descripcion": null,
+            "periodo_desde": null,
+            "periodo_hasta": null,
+            "estado": "completada",
+            "created_by": 1,
+            "closed_by": 1,
+            "closed_at": "2026-08-06 17:45:54",
+            "created_at": "2026-08-06 18:42:12",
+            "updated_at": "2026-08-06 18:45:54"
+        }
+    ],
+    "vinculos_asignaciones": [
+        {
+            "id": 16,
+            "contrato_id": 1360,
+            "ejecucion_id": 4
+        }
+    ],
+    "conteo_registros_horas": [
+        {
+            "contrato_asignacion_id": 16,
+            "cantidad": 1
+        }
+    ]
+}

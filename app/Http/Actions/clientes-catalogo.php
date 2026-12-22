@@ -1,0 +1,6 @@
+<?php
+require_once dirname(__DIR__,3).'/includes/bootstrap.php';require_once dirname(__DIR__,3).'/includes/db.php';require_once dirname(__DIR__,3).'/includes/AuthMiddleware.php';require_once dirname(__DIR__,3).'/includes/clientes_module.php';
+$auth=new AuthMiddleware();$auth->requirePermission('clientes.catalogo');$user_id=$auth->getUserId();$user_name=$auth->getUserName();$user_role=$auth->getUserRole();$service=clientes_catalogo_service($pdo);$mensaje_error='';$mensaje_exito='';
+try{if($_SERVER['REQUEST_METHOD']==='POST'){$accion=(string)($_POST['accion']??'guardar');$mensaje_exito=$accion==='alternar'?$service->alternar((int)($_POST['cliente_id']??0)):$service->guardar($_POST);}}catch(Throwable$e){error_log('Catálogo rápido de clientes: '.$e->getMessage());$mensaje_error=$e instanceof InvalidArgumentException?$e->getMessage():'No se pudo procesar el cliente.';}
+$editar=filter_input(INPUT_GET,'editar',FILTER_VALIDATE_INT);$cliente_editar=$editar?$service->buscar($editar):null;if($editar&&!$cliente_editar)$mensaje_error='El cliente solicitado no existe.';$clientes=$service->listar();$include_datatables=true;$page_title='Catálogo rápido de clientes';
+require dirname(__DIR__,3).'/views/catalogos/clientes.php';

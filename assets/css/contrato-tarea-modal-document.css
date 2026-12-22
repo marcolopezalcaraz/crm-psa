@@ -1,0 +1,30 @@
+body.contrato-task-modal-document {
+    background: #f8f9fc;
+}
+
+body.contrato-task-modal-document #accordionSidebar,
+body.contrato-task-modal-document .topbar,
+body.contrato-task-modal-document footer,
+body.contrato-task-modal-document .contrato-task-page-heading {
+    display: none !important;
+}
+
+body.contrato-task-modal-document #wrapper,
+body.contrato-task-modal-document #content-wrapper,
+body.contrato-task-modal-document #content {
+    min-height: 0 !important;
+    width: 100% !important;
+}
+
+body.contrato-task-modal-document #content-wrapper {
+    margin: 0 !important;
+}
+
+body.contrato-task-modal-document .container-fluid {
+    padding: 1rem 1.25rem !important;
+}
+
+body.contrato-task-modal-document .card {
+    box-shadow: none !important;
+    margin-bottom: 1rem !important;
+}

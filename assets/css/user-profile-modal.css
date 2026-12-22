@@ -1,0 +1,62 @@
+.user-profile-modal__header {
+  align-items: flex-start;
+  border: 0;
+  border-bottom: 4px solid #00afd3;
+  background: #252951;
+  color: #fff;
+  padding: 1.15rem 1.5rem;
+}
+
+.user-profile-modal__header .modal-title { font-size: 1.45rem; font-weight: 700; }
+.user-profile-modal__eyebrow { color: #70e3f5; font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+.user-profile-modal__summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; background: #f5f7fc; border-bottom: 1px solid #e3e6f0; }
+.user-profile-modal__summary div { display: flex; min-width: 0; flex-direction: column; }
+.user-profile-modal__summary strong { color: #252951; font-size: 1.05rem; }
+.user-profile-modal__summary span { overflow: hidden; color: #5a5c69; text-overflow: ellipsis; white-space: nowrap; }
+.user-profile-modal__summary small { margin-top: .15rem; color: #858796; }
+.user-profile-modal__avatar { width: 68px; height: 68px; flex: 0 0 68px; border: 3px solid #fff; border-radius: 50%; background: #fff; box-shadow: 0 .2rem .8rem rgba(37, 41, 81, .15); object-fit: cover; }
+.user-profile-modal__tabs { border-bottom: 1px solid #dfe3ed; }
+.user-profile-modal__tabs .nav-link { border: 0; border-bottom: 3px solid transparent; color: #6e707e !important; font-weight: 700; }
+.user-profile-modal__tabs .nav-link.active { border-bottom-color: #00afd3; color: #002884 !important; }
+.user-profile-modal__upload { display: flex; min-height: 92px; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: .45rem; border: 1px dashed #aeb7cd; border-radius: .5rem; background: #f8f9fc; color: #002884; transition: .2s ease; }
+.user-profile-modal__upload:hover { border-color: #00afd3; background: #f0fbfd; }
+.user-profile-modal__upload i { font-size: 1.35rem; }
+.user-profile-modal .form-control:focus { border-color: #00afd3; box-shadow: 0 0 0 .2rem rgba(0,175,211,.14); }
+.user-profile-modal__feedback { margin-bottom: 0; }
+
+.user-profile-intro {
+  position: absolute;
+  z-index: 1060;
+  top: calc(100% + .65rem);
+  right: .4rem;
+  width: 330px;
+  padding: 1.05rem 1.1rem;
+  border: 1px solid rgba(0, 175, 211, .35);
+  border-radius: .65rem;
+  background: #fff;
+  box-shadow: 0 .65rem 1.8rem rgba(30, 35, 66, .22);
+  color: #5a5c69;
+  opacity: 0;
+  transform: translateY(-7px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.user-profile-intro.is-visible { opacity: 1; transform: translateY(0); }
+.user-profile-intro__arrow { position: absolute; top: -8px; right: 20px; width: 15px; height: 15px; border-top: 1px solid rgba(0,175,211,.35); border-left: 1px solid rgba(0,175,211,.35); background: #fff; transform: rotate(45deg); }
+.user-profile-intro__close { position: absolute; top: .45rem; right: .65rem; border: 0; background: transparent; color: #858796; font-size: 1.25rem; line-height: 1; }
+.user-profile-intro__badge { display: table; margin-bottom: .4rem; border-radius: 999px; background: rgba(0,175,211,.13); color: #007f9b; font-size: .64rem; font-weight: 800; letter-spacing: .06em; padding: .2rem .5rem; }
+.user-profile-intro strong { display: block; color: #252951; font-size: 1rem; }
+.user-profile-intro p { margin: .35rem 1.2rem .85rem 0; font-size: .82rem; line-height: 1.45; }
+.user-profile-intro__actions { display: flex; justify-content: flex-end; gap: .45rem; }
+.user-profile-intro__secondary { border: 1px solid #d7dce8; background: #fff; color: #6e707e; }
+.user-profile-intro__primary { border: 1px solid #eb9326; background: #eb9326; color: #fff; font-weight: 700; }
+.user-profile-intro__primary:hover { background: #d97f14; color: #fff; }
+
+@media (max-width: 575.98px) {
+  .user-profile-modal .modal-dialog { margin: .5rem; }
+  .user-profile-modal .modal-body .tab-content { padding: 1.1rem !important; }
+  .user-profile-modal__summary { padding: 1rem; }
+  .user-profile-modal__avatar { width: 58px; height: 58px; flex-basis: 58px; }
+  .user-profile-intro { position: fixed; top: 4.75rem; right: .75rem; left: .75rem; width: auto; }
+  .user-profile-intro__arrow { display: none; }
+}

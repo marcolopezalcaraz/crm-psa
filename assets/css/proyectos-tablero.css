@@ -1,0 +1,12 @@
+.pm-kanban { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; min-height: 420px; }
+.pm-kanban-col { flex: 1; min-width: 260px; max-width: 360px; background: #f8f9fc; border-radius: 0.35rem; padding: 0.75rem; }
+.pm-kanban-col h6 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem; }
+.pm-kanban-list { min-height: 200px; }
+.pm-kanban-card {
+    background: #fff; border: 1px solid #e3e6f0; border-radius: 0.35rem;
+    padding: 0.65rem 0.75rem; margin-bottom: 0.5rem; cursor: grab;
+    box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.04);
+}
+.pm-kanban-card.dragging { opacity: 0.5; }
+.pm-kanban-card .card-title { font-size: 0.9rem; font-weight: 600; margin: 0 0 0.35rem; }
+.pm-kanban-col.drag-over { background: #eaecf4; outline: 2px dashed #4e73df; }

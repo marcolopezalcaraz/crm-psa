@@ -1,0 +1,16 @@
+.cotizador-cliente-resultados {
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.cotizador-cliente-resultados:empty {
+    display: none;
+}
+
+.cotizador-cliente-resultados .list-group-item {
+    cursor: pointer;
+    display: flex;
+    font-size: .88rem;
+    justify-content: space-between;
+    align-items: center;
+}

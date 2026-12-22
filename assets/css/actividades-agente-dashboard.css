@@ -1,0 +1,11 @@
+#alertIcon {
+            transition: color 0.5s ease !important;
+        }
+        
+        #alertIcon.blink-red {
+            color: #e74a3b !important;
+        }
+        
+        #alertIcon.blink-gray {
+            color: #6c757d !important;
+        }

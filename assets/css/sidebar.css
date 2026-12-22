@@ -1,0 +1,483 @@
+@import url('../lib/fonts/local-fonts.css');
+
+/* Estilos específicos para el sidebar dinámico - NO afectan sidebar-brand-text */
+.sidebar-dynamic {
+    border-right: 1px solid rgba(0, 175, 211, 0.32);
+    box-shadow: 0.2rem 0 0.75rem rgba(30, 35, 66, 0.12);
+}
+
+@media (min-width: 768px) {
+    .sidebar-dynamic:not(.toggled) {
+        overflow: visible;
+    }
+
+    /* Mantiene todas las secciones visibles en una pantalla de escritorio
+       estándar sin sacrificar los submenús flotantes. */
+    .sidebar-dynamic:not(.toggled) .sidebar-brand {
+        height: 4rem;
+        padding-bottom: 1rem;
+        padding-top: 1rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) .sidebar-group-heading {
+        padding: 0.68rem 1.1rem 0.18rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item:not(.sidebar-footer) > .nav-link {
+        padding: 0.68rem 0.9rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .sidebar-footer #sidebarToggle {
+        height: 2.2rem;
+        margin-bottom: 0.25rem;
+        width: 2.2rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .sidebar-footer.py-2 {
+        padding-bottom: 0.25rem !important;
+        padding-top: 0.25rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+    .sidebar-dynamic:not(.toggled) .sidebar-brand {
+        height: 3.5rem;
+        padding-bottom: 0.65rem;
+        padding-top: 0.65rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) .sidebar-group-heading {
+        font-size: 0.58rem;
+        padding-bottom: 0.08rem;
+        padding-top: 0.45rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item:not(.sidebar-footer) > .nav-link {
+        padding-bottom: 0.52rem;
+        padding-top: 0.52rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .sidebar-footer #sidebarToggle {
+        height: 1.9rem;
+        width: 1.9rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .sidebar-dynamic.toggled .sidebar-brand {
+        height: 3.75rem;
+        padding: 0.65rem 0.25rem;
+    }
+
+    .sidebar-dynamic.toggled > .nav-item:not(.sidebar-footer) > .nav-link {
+        min-height: 2.9rem;
+        padding: 0.5rem 0.3rem;
+    }
+
+    .sidebar-dynamic.toggled > .nav-item:not(.sidebar-footer) > .nav-link span {
+        font-size: 0.61rem;
+        line-height: 1.15;
+        margin-top: 0.18rem;
+    }
+
+    .sidebar-dynamic.toggled .sidebar-evaluation-badge,
+    .sidebar-dynamic.toggled .sidebar-request-badge {
+        display: none !important;
+    }
+
+    .sidebar-dynamic.toggled > .sidebar-footer #sidebarToggle {
+        height: 2rem;
+        margin-bottom: 0.25rem;
+        width: 2rem;
+    }
+
+    .sidebar-dynamic.toggled > .sidebar-footer.py-2 {
+        padding-bottom: 0.2rem !important;
+        padding-top: 0.2rem !important;
+    }
+}
+
+.sidebar-dynamic .nav-item .nav-link {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+.sidebar-dynamic .nav-item .nav-link span {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif !important;
+    font-weight: 400 !important;
+}
+
+.sidebar-dynamic .sidebar-heading {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Estilos para el texto del brand - TODOS los roles */
+.sidebar-brand-text {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.2px !important;
+    text-transform: none !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    font-style: normal !important;
+}
+
+/* Submenú Oportunidades → Propuestas (dentro de CRM) */
+.sidebar-oportunidades-wrap {
+    width: 100%;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-row {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-toggle {
+    flex: 0 0 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: #3a3b45;
+    cursor: pointer;
+    outline: none;
+    box-shadow: none;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-toggle:hover,
+.sidebar-oportunidades-wrap .sidebar-oportunidades-toggle:focus {
+    color: #4e73df;
+    background: rgba(78, 115, 223, 0.08);
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-toggle .fa-chevron-down {
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-toggle:not(.collapsed) .fa-chevron-down {
+    transform: rotate(180deg);
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-submenu {
+    background: #f3f4f8;
+    border-radius: 0 0 0.35rem 0.35rem;
+}
+.sidebar-oportunidades-wrap .sidebar-oportunidades-submenu .collapse-item {
+    padding-left: 2.75rem !important;
+    font-size: 0.8125rem;
+}
+
+/* Jerarquía principal para administradores. Los permisos siguen decidiendo qué bloques existen. */
+.sidebar-role-admin > .sidebar-group-operaciones { order: 5; }
+.sidebar-role-admin > .sidebar-section-dashboard { order: 10; }
+.sidebar-role-admin > .sidebar-section-actividades { order: 20; }
+.sidebar-role-admin > .sidebar-section-proyectos { order: 30; }
+.sidebar-role-admin > .sidebar-group-comercial { order: 35; }
+.sidebar-role-admin > .sidebar-section-crm { order: 40; }
+.sidebar-role-admin > .sidebar-group-sistema { order: 45; }
+.sidebar-role-admin > .sidebar-section-perfil { order: 50; }
+.sidebar-role-admin > .sidebar-section-administracion { order: 60; }
+.sidebar-role-admin > .sidebar-section-portal { order: 70; }
+.sidebar-role-admin > .sidebar-section-wiki { order: 80; }
+.sidebar-role-admin > .sidebar-group-integraciones { order: 85; }
+.sidebar-role-admin > .sidebar-section-sasyf { order: 90; }
+.sidebar-role-admin > .sidebar-section-starsoft { order: 95; }
+.sidebar-role-admin > .sidebar-section-marketing { order: 96; }
+.sidebar-role-admin > .sidebar-section-automatizacion { order: 97; }
+.sidebar-role-admin > .sidebar-section-slack { order: 98; }
+
+.sidebar-group-heading {
+    color: rgba(207, 215, 234, 0.58);
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 1rem 1.1rem 0.3rem;
+    text-transform: uppercase;
+}
+
+.sidebar-dynamic > .nav-item:not(.sidebar-footer) > .nav-link {
+    border-radius: 0.45rem;
+    box-sizing: border-box;
+    margin: 0.08rem 0.55rem;
+    position: relative;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    width: calc(100% - 1.1rem);
+}
+
+.sidebar-dynamic > .nav-item:not(.sidebar-footer) > .nav-link:hover,
+.sidebar-dynamic > .nav-item:not(.sidebar-footer) > .nav-link:focus {
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.sidebar-dynamic > .nav-item.active:not(.sidebar-footer) > .nav-link {
+    background: rgba(0, 175, 211, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(124, 229, 239, 0.08);
+    color: #fff;
+}
+
+.sidebar-dynamic > .nav-item.active:not(.sidebar-footer) > .nav-link::before {
+    background: #00afd3;
+    border-radius: 0 0.2rem 0.2rem 0;
+    bottom: 22%;
+    content: '';
+    left: -0.55rem;
+    position: absolute;
+    top: 22%;
+    width: 3px;
+}
+
+.sidebar-dynamic > .nav-item.active:not(.sidebar-footer) > .nav-link > i {
+    color: #7ce5ef;
+}
+
+/* En escritorio, los submenús se abren como paneles flotantes a la derecha. */
+@media (min-width: 768px) {
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse {
+        animation: growIn 0.2s cubic-bezier(0.18, 1.25, 0.4, 1);
+        left: calc(100% + 0.45rem);
+        margin: 0 !important;
+        max-width: none;
+        position: absolute;
+        top: -0.2rem;
+        width: 15.5rem;
+        z-index: 1050;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapsing {
+        display: none;
+        transition: none;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .sidebar-section-administracion > #collapseCatalogos {
+        bottom: -0.2rem;
+        top: auto;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse > .collapse-inner {
+        background: #fff !important;
+        border: 1px solid rgba(0, 40, 132, 0.08);
+        border-radius: 0.45rem !important;
+        box-shadow: 0 0.35rem 1.25rem rgba(18, 29, 69, 0.2) !important;
+        box-sizing: border-box;
+        margin: 0 !important;
+        max-height: calc(100vh - 1rem);
+        min-width: 15.5rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0.45rem 0 !important;
+        width: 15.5rem;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse > .collapse-inner .collapse-item {
+        border-radius: 0.3rem;
+        box-sizing: border-box;
+        color: #39456a !important;
+        display: block;
+        margin: 0.05rem 0.4rem;
+        max-width: calc(100% - 0.8rem);
+        overflow: hidden;
+        padding: 0.55rem 0.8rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse > .collapse-inner .collapse-item:hover,
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse > .collapse-inner .collapse-item:focus {
+        background: #eef5fb;
+        color: #002884 !important;
+    }
+
+    .sidebar-dynamic:not(.toggled) > .nav-item > .collapse > .collapse-inner .collapse-item.active {
+        background: #e6f7fa;
+        color: #002884 !important;
+        font-weight: 700;
+    }
+
+    .sidebar-dynamic:not(.toggled) .sidebar-oportunidades-wrap .sidebar-oportunidades-submenu {
+        background: #f4f7fb;
+    }
+
+    .sidebar-dynamic:not(.toggled) .sidebar-oportunidades-wrap .sidebar-oportunidades-toggle {
+        color: #526183;
+    }
+
+    .sidebar-dynamic:not(.toggled) .sidebar-oportunidades-wrap .sidebar-oportunidades-toggle:hover,
+    .sidebar-dynamic:not(.toggled) .sidebar-oportunidades-wrap .sidebar-oportunidades-toggle:focus {
+        background: #eef5fb;
+        color: #002884;
+    }
+}
+
+.sidebar-evaluation-badge {
+    background: rgba(237, 139, 0, 0.18);
+    border: 1px solid rgba(255, 190, 92, 0.55);
+    border-radius: 0.3rem;
+    color: #ffd083;
+    display: inline-block;
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 0.16rem 0.28rem;
+    text-transform: uppercase;
+    vertical-align: 0.08rem;
+}
+
+.sidebar-request-badge {
+    background: rgba(0, 175, 211, 0.2);
+    border: 1px solid rgba(124, 229, 239, 0.48);
+    border-radius: 0.3rem;
+    color: #c8f6fa;
+    display: inline-block;
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 0.16rem 0.28rem;
+    text-transform: uppercase;
+    vertical-align: 0.08rem;
+}
+
+.sidebar-static-integration {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    opacity: 1;
+    text-align: left;
+    user-select: none;
+    width: 100%;
+}
+
+.sidebar-static-integration:hover,
+.sidebar-static-integration:focus {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8) !important;
+    outline: none;
+}
+
+body.integration-info-open {
+    overflow: hidden;
+}
+
+.integration-info-overlay {
+    align-items: center;
+    background: rgba(20, 25, 48, 0.64);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 1rem;
+    position: fixed;
+    z-index: 1060;
+}
+
+.integration-info-overlay[hidden] {
+    display: none !important;
+}
+
+.integration-info-dialog {
+    max-height: calc(100vh - 2rem);
+    max-width: 800px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.integration-info-dialog .modal-content {
+    box-shadow: 0 1.25rem 3rem rgba(10, 20, 45, 0.28);
+}
+
+.integration-info-modal .modal-header {
+    background: #252951;
+    border-bottom: 4px solid #00afd3;
+    color: #fff;
+}
+
+.integration-info-modal .modal-header .close {
+    color: #fff;
+    opacity: 0.8;
+}
+
+.integration-info-kicker {
+    color: #7ce5ef;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+}
+
+.integration-info-summary {
+    color: #526183;
+    font-size: 0.95rem;
+}
+
+.integration-info-options {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+}
+
+.integration-info-item {
+    align-items: flex-start;
+    background: #f8fafc;
+    border: 1px solid #e5eaf2;
+    border-radius: 0.45rem;
+    display: flex;
+    margin-bottom: 0.5rem;
+    padding: 0.7rem 0.8rem;
+}
+
+.integration-info-item i {
+    color: #00aeab;
+    margin-right: 0.65rem;
+    margin-top: 0.18rem;
+}
+
+.sidebar-role-usuario > .sidebar-section-mi-perfil { order: 10; }
+.sidebar-role-usuario > .sidebar-section-asignacion { order: 20; }
+.sidebar-role-usuario > .sidebar-section-proyectos { order: 30; }
+.sidebar-role-usuario > .sidebar-section-contactos { order: 40; }
+.sidebar-role-usuario > .sidebar-section-wiki { order: 50; }
+.sidebar-role-usuario > .sidebar-section-portal { order: 60; }
+
+.sidebar-role-admin > .sidebar-footer,
+.sidebar-role-usuario > .sidebar-footer { order: 100; }
+
+.sidebar-role-admin > .sidebar-divider:not(.my-0),
+.sidebar-role-usuario > .sidebar-divider:not(.my-0) { display: none; }
+
+.sidebar-role-admin > .nav-item:not(.sidebar-footer),
+.sidebar-role-usuario > .nav-item:not(.sidebar-footer) {
+    border-bottom: 0;
+}
+
+.sidebar-dynamic.toggled .sidebar-group-heading {
+    display: none;
+}
+
+.sidebar-dynamic .version-release-trigger {
+    color: rgba(207, 215, 234, 0.48) !important;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.035em;
+}
+
+button.version-release-trigger {
+    animation: none;
+    cursor: pointer;
+    text-shadow: none;
+    text-decoration: none !important;
+}
+
+button.version-release-trigger:hover,
+button.version-release-trigger:focus {
+    color: rgba(230, 235, 246, 0.72) !important;
+    text-shadow: none;
+}

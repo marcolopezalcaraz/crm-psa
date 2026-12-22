@@ -1,0 +1,43 @@
+    @keyframes propuesta-icon-blink-rojo-gris {
+        0%, 100% {
+            color: #e74a3b;
+            opacity: 1;
+            filter: drop-shadow(0 0 6px rgba(231, 74, 59, 0.55));
+            transform: scale(1.08);
+        }
+        50% {
+            color: #b7b9cc;
+            opacity: 0.45;
+            filter: none;
+            transform: scale(1);
+        }
+    }
+    @keyframes propuesta-icon-blink-alerta-gris {
+        0%, 100% {
+            color: #f6c23e;
+            opacity: 1;
+            filter: drop-shadow(0 0 6px rgba(246, 194, 62, 0.5));
+            transform: scale(1.06);
+        }
+        50% {
+            color: #b7b9cc;
+            opacity: 0.45;
+            filter: none;
+            transform: scale(1);
+        }
+    }
+    .propuesta-icon-pulse-danger {
+        display: inline-block;
+        animation: propuesta-icon-blink-rojo-gris 1.15s ease-in-out infinite;
+    }
+    .propuesta-icon-pulse-vencer {
+        display: inline-block;
+        animation: propuesta-icon-blink-alerta-gris 1.15s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .propuesta-icon-pulse-danger,
+        .propuesta-icon-pulse-vencer {
+            animation: none;
+            color: inherit;
+        }
+    }

@@ -1,0 +1,48 @@
+.card-body .dt-buttons {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-bottom: 1rem;
+    width: auto !important;
+}
+
+.card-body .dt-buttons .dt-button,
+.card-body .dt-buttons .dt-button.btn-export-contract {
+    border: 1px solid transparent !important;
+    border-radius: .25rem !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    font-size: .78rem !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    padding: .3rem .6rem !important;
+    text-shadow: none !important;
+    width: auto !important;
+}
+
+.card-body .dt-buttons .dt-button.btn-export-contract i {
+    color: inherit !important;
+    margin-right: .35rem;
+}
+
+.card-body .dt-buttons .dt-button.btn-export-contract-excel,
+.card-body .dt-buttons .dt-button.buttons-excel {
+    background: #198754 !important;
+    border-color: #198754 !important;
+}
+
+.card-body .dt-buttons .dt-button.btn-export-contract-pdf,
+.card-body .dt-buttons .dt-button.buttons-pdf {
+    background: #dc3545 !important;
+    border-color: #dc3545 !important;
+}
+
+.card-body .dt-buttons .dt-button.btn-export-contract:hover,
+.card-body .dt-buttons .dt-button.btn-export-contract:focus {
+    filter: brightness(.92);
+    color: #fff !important;
+}

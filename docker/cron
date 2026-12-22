@@ -1,0 +1,15 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+*/15 * * * * www-data crm-cron-run php app/Commands/generar_metricas_globales.php >> /var/www/html/logs/cron-cli.log 2>&1
+0 8 * * 1-5 www-data crm-cron-run php app/Commands/cron_notificaciones.php >> /var/www/html/logs/cron-cli.log 2>&1
+5 8 * * * www-data crm-cron-run php app/Commands/cron_contratos_renovacion.php >> /var/www/html/logs/cron-cli.log 2>&1
+10 8 * * * www-data crm-cron-run php app/Commands/cron_oportunidades_propuestas_vencimiento.php >> /var/www/html/logs/cron-cli.log 2>&1
+25 17 * * 1-5 www-data crm-cron-run php app/Commands/cron_recordatorio_actividades_tarde.php >> /var/www/html/logs/cron-cli.log 2>&1
+0 17 * * 5 www-data crm-cron-run php app/Commands/cron_usuarios_sin_actividad_semanal.php >> /var/www/html/logs/cron-cli.log 2>&1
+58 23 * * 1-5 www-data crm-cron-run php app/Commands/cron_usuarios_sin_actividad.php >> /var/www/html/logs/cron-cli.log 2>&1
+55 23 * * 0 www-data crm-cron-run php app/Reportes/ReporteFinSemanaCommand.php >> /var/www/html/logs/cron-cli.log 2>&1
+0 3 1 * * www-data crm-cron-run php app/Commands/generar_historial_dashboard.php >> /var/www/html/logs/cron-cli.log 2>&1
+5 3 1 * * www-data crm-cron-run php app/Commands/cron_guardar_top5_mensual.php >> /var/www/html/logs/cron-cli.log 2>&1
+0 9 1 * * www-data crm-cron-run php app/Reportes/ReporteMensualCommand.php >> /var/www/html/logs/cron-cli.log 2>&1

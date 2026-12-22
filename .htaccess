@@ -1,0 +1,28 @@
+Options -Indexes
+ServerSignature Off
+
+# El código interno nunca debe servirse directamente por HTTP.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:app|includes|views|components|sql|tests|logs|docs|tools|scss|html-templates)(?:/|$) - [F,L,NC]
+</IfModule>
+
+<FilesMatch "(^\.|\.(env|ini|log|sql|bak|dist|json)$|^(composer\.(json|lock)|phpunit\.xml))">
+    Require all denied
+</FilesMatch>
+
+# Herramientas exclusivamente operativas: solo CLI, nunca navegador.
+<FilesMatch "^(cron_.*|migrar_.*|diagnostico_.*|test_smtp_connection|ejecutar_cron_manual|enviar_reporte_dashboard_email|generar_historial_dashboard|generar_metricas_globales|mostrar_historial_top5|actualizar_permisos_soporte|agregar_rol_marketing)\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    <FilesMatch "\.(?:css|js|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>

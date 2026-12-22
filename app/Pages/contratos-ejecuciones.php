@@ -1,0 +1,7 @@
+<?php
+require_once 'includes/db.php';require_once 'includes/rbac_config.php';require_once 'includes/AuthMiddleware.php';require_once 'includes/contratos_module.php';
+$auth=new AuthMiddleware();$auth->requirePermission('contratos_asignaciones.view');$user_id=$auth->getUserId();$user_name=$auth->getUserName();$contrato_id=(int)($_GET['contrato_id']??$_POST['contrato_id']??0);if($contrato_id<1){header('Location: '.ContratoRoutes::asignaciones(['error'=>'Seleccione un contrato.']));exit;}contratos_asignaciones_exigir_acceso_contrato($pdo,$user_id,$user_name,$contrato_id);
+$s=$pdo->prepare('SELECT c.*,cli.nombre cliente_nombre FROM contratos c JOIN clientes cli ON cli.id=c.cliente_id WHERE c.id=?');$s->execute([$contrato_id]);$contrato=$s->fetch(PDO::FETCH_ASSOC);if(!$contrato){header('Location: '.ContratoRoutes::asignaciones(['error'=>'Contrato no encontrado.']));exit;}$error='';
+$usuarios_contrato=contratos_asignaciones_usuarios_permitidos_contrato($pdo,$contrato_id);
+if($_SERVER['REQUEST_METHOD']==='POST')try{$id=contratos_ejecucion_service($pdo)->crear($_POST,$user_id,$user_name);header('Location: '.ContratoRoutes::ejecucion($id,['mensaje'=>'creada']));exit;}catch(InvalidArgumentException $e){$error=$e->getMessage();}catch(Throwable $e){error_log($e->getMessage());$error='No se pudo crear la ejecución.';}
+$ejecuciones=contratos_ejecucion_repository($pdo)->listarContrato($contrato_id);$page_title='Ejecuciones del contrato';require dirname(__DIR__, 2).'/views/contratos/ejecuciones.php';

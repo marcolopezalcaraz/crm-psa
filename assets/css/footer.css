@@ -1,0 +1,23 @@
+.sticky-footer .footer-separator {
+  display: inline-block;
+  margin: 0 0.35rem;
+  color: #858796;
+}
+
+.sticky-footer .footer-license-link {
+  color: #002884 !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sticky-footer .footer-license-link:hover,
+.sticky-footer .footer-license-link:focus {
+  color: #00afd3 !important;
+  text-decoration: underline;
+}
+
+.sticky-footer .footer-license-link:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid rgba(0, 175, 211, 0.35);
+  outline-offset: 2px;
+}

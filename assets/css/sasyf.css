@@ -1,0 +1,238 @@
+.sasyf-hero {
+    align-items: center;
+    background: linear-gradient(120deg, #252951 0%, #22274a 58%, #1e2342 100%);
+    border-radius: .75rem;
+    box-shadow: 0 .35rem .9rem rgba(30, 35, 66, .18);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 1.4rem 1.6rem;
+    position: relative;
+}
+
+.sasyf-hero::after {
+    background: linear-gradient(90deg, #00afd3 0 34%, #9a3597 34% 67%, #eb9326 67% 100%);
+    bottom: 0;
+    content: '';
+    height: 5px;
+    left: 0;
+    position: absolute;
+    right: 0;
+}
+
+.sasyf-hero h1,
+.sasyf-hero p { color: #fff; }
+.sasyf-hero p { opacity: .82; }
+
+.sasyf-kicker {
+    color: #7ce5ef;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    margin-bottom: .2rem;
+    text-transform: uppercase;
+}
+
+.sasyf-read-badge {
+    font-size: .8rem;
+    padding: .65rem .9rem;
+}
+
+.sasyf-statuses {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.sasyf-evaluation-badge {
+    background: #eb9326;
+    color: #fff;
+    font-size: .8rem;
+    padding: .65rem .9rem;
+}
+
+.sasyf-evaluation-alert {
+    background: #fff4e5;
+    border-left: .25rem solid #eb9326;
+    color: #65400f;
+}
+
+.sasyf-detail-title {
+    align-items: center;
+    background: #252951;
+    border-radius: .5rem;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+}
+
+.sasyf-detail-title small { color: #7ce5ef; }
+
+.sasyf-executive {
+    background: linear-gradient(180deg, rgba(0, 175, 211, .035), rgba(37, 41, 81, 0));
+    border: 1px solid rgba(37, 41, 81, .08);
+    border-radius: .75rem;
+    padding: 1.25rem 1.25rem .1rem;
+}
+
+.sasyf-section-heading {
+    align-items: flex-end;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+}
+
+.sasyf-section-heading h2 { color: #002884; font-weight: 800; }
+
+.sasyf-section-kicker {
+    color: #00a4c7;
+    display: block;
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    margin-bottom: .25rem;
+    text-transform: uppercase;
+}
+
+.sasyf-currency-control { min-width: 165px; }
+.sasyf-currency-control label {
+    color: #667085;
+    display: block;
+    font-size: .72rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+
+.sasyf-kpi {
+    align-items: center;
+    background: #fff;
+    border-left: 4px solid #002884;
+    border-radius: .5rem;
+    box-shadow: 0 .16rem .65rem rgba(37, 41, 81, .1);
+    display: flex;
+    height: 100%;
+    justify-content: space-between;
+    min-height: 128px;
+    overflow: hidden;
+    padding: 1rem 1.05rem;
+}
+
+.sasyf-kpi span {
+    color: #667085;
+    display: block;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+    margin-bottom: .35rem;
+    text-transform: uppercase;
+}
+
+.sasyf-kpi strong {
+    color: #252951;
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.sasyf-kpi strong.sasyf-kpi-money { font-size: 1rem; line-height: 1.4; }
+.sasyf-kpi small { color: #858796; display: block; margin-top: .35rem; }
+.sasyf-kpi > i { font-size: 1.8rem; margin-left: .7rem; opacity: .22; }
+.sasyf-kpi-cyan { border-color: #00afd3; }
+.sasyf-kpi-cyan > i { color: #00afd3; }
+.sasyf-kpi-purple { border-color: #9a3597; }
+.sasyf-kpi-purple > i { color: #9a3597; }
+.sasyf-kpi-orange { border-color: #eb9326; }
+.sasyf-kpi-orange > i { color: #eb9326; }
+.sasyf-kpi-primary > i { color: #002884; }
+
+.sasyf-chart-card { border: 0; }
+.sasyf-chart-card .card-header {
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #e5e8f1;
+    display: flex;
+    justify-content: space-between;
+    padding: .9rem 1rem;
+}
+.sasyf-chart-card .card-header h3,
+.sasyf-insights-card .card-header h3 {
+    color: #002884;
+    font-size: .92rem;
+    font-weight: 800;
+    margin: 0 0 .15rem;
+}
+.sasyf-chart-card .card-header p { color: #858796; font-size: .75rem; margin: 0; }
+.sasyf-chart-card .card-header > i { color: #00afd3; font-size: 1.3rem; opacity: .65; }
+.sasyf-chart-wrap { height: 285px; position: relative; }
+.sasyf-chart-wide { height: 260px; }
+.sasyf-chart-empty {
+    align-items: center;
+    color: #858796;
+    display: none;
+    font-size: .85rem;
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+}
+.sasyf-chart-empty.is-visible { display: flex; }
+
+.sasyf-insights-card { border: 0; }
+.sasyf-insights-card .card-header {
+    align-items: center;
+    background: #252951;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: .85rem 1rem;
+}
+.sasyf-insights-card .card-header h3 { color: #fff; margin: 0; }
+.sasyf-insights-card .card-header span { color: #b9c0d6; font-size: .72rem; }
+.sasyf-insight { align-items: flex-start; display: flex; gap: .7rem; height: 100%; }
+.sasyf-insight i {
+    align-items: center;
+    background: rgba(0, 175, 211, .12);
+    border-radius: 50%;
+    color: #008ca9;
+    display: flex;
+    flex: 0 0 34px;
+    height: 34px;
+    justify-content: center;
+}
+.sasyf-insight.is-warning i { background: rgba(235, 147, 38, .14); color: #c7740d; }
+.sasyf-insight p { color: #5d6375; font-size: .82rem; line-height: 1.5; margin: .15rem 0 0; }
+.sasyf-calculation-note {
+    border-top: 1px solid #edf0f5;
+    color: #858796;
+    font-size: .72rem;
+    margin: 1rem 0 0;
+    padding-top: .7rem;
+}
+
+.sasyf-status-pill {
+    background: #eef1f6;
+    border-radius: 1rem;
+    color: #5c6375;
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 800;
+    padding: .27rem .52rem;
+    white-space: nowrap;
+}
+.sasyf-status-pill[data-status-kind="Sin saldo"] { background: #def5ed; color: #147251; }
+.sasyf-status-pill[data-status-kind="Vencimiento superado"] { background: #fde8e8; color: #b4232c; }
+.sasyf-status-pill[data-status-kind="Próximos 30 días"] { background: #fff0d9; color: #9a5908; }
+.sasyf-filter-message { color: #49516a; font-size: .8rem; padding: .55rem .8rem; }
+.sasyf-financial-detail .nav-tabs .nav-link { color: #667085; font-size: .82rem; font-weight: 700; }
+.sasyf-financial-detail .nav-tabs .nav-link.active { color: #002884; }
+
+@media (max-width: 575.98px) {
+    .sasyf-hero { align-items: flex-start; padding: 1.1rem; }
+    .sasyf-statuses { margin-left: .75rem; }
+    .sasyf-executive { padding: 1rem 1rem .1rem; }
+    .sasyf-section-heading { align-items: stretch; flex-direction: column; }
+    .sasyf-currency-control { margin-top: .8rem; width: 100%; }
+    .sasyf-chart-wrap { height: 240px; }
+}

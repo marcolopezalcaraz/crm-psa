@@ -1,0 +1,20 @@
+.rb-card-title { color: #324693; font-weight: bold; }
+    .user-box { margin-bottom: 2rem; }
+    
+    /* Estilos para badges y colores de metas */
+    .badge-primary { background-color: #324693; }
+    .badge-success { background-color: #28a745; }
+    .badge-info { background-color: #17a2b8; }
+    .badge-secondary { background-color: #6c757d; }
+    .badge-warning { background-color: #ffc107; color: #212529; }
+    .badge-danger { background-color: #dc3545; }
+    
+    .text-purple { color: #6f42c1 !important; }
+    
+    /* Estilos para las tablas de metas */
+    .table-success { background-color: #d4edda !important; }
+    .table-danger { background-color: #f8d7da !important; }
+    
+    /* Estilos para el progreso */
+    .progress { background-color: #e9ecef; border-radius: 0.375rem; }
+    .progress-bar { border-radius: 0.375rem; }

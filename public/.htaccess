@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*?)/?$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+<FilesMatch "(^\.|\.(env|ini|log|sql|bak|dist|json)$)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(cron_.*|migrar_.*|diagnostico_.*|test_smtp_connection|ejecutar_cron_manual|enviar_reporte_dashboard_email|generar_historial_dashboard|generar_metricas_globales|mostrar_historial_top5|actualizar_permisos_soporte|agregar_rol_marketing)\.php$">
+    Require all denied
+</FilesMatch>

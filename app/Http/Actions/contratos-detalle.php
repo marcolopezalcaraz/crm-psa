@@ -1,0 +1,11 @@
+<?php
+require_once dirname(__DIR__,3).'/includes/db.php';require_once dirname(__DIR__,3).'/includes/AuthMiddleware.php';require_once dirname(__DIR__,3).'/includes/rbac_config.php';require_once dirname(__DIR__,3).'/includes/modulos_opcionales.php';require_once dirname(__DIR__,3).'/includes/contratos_module.php';
+$auth=new AuthMiddleware();$rbac=$auth->getRBAC();if(!$rbac->hasAnyPermission(getPagePermissions(basename(__FILE__)))){header('Location: unauthorized.php');exit;}
+$user_id=$auth->getUserId();$user_role=$auth->getUserRole();$user_name=$auth->getUserName();$contrato_id=filter_input(INPUT_GET,'id',FILTER_VALIDATE_INT);if(!$contrato_id){header('Location: '.ContratoRoutes::dashboard(['error'=>'id_invalido']));exit;}
+$crm_responsible_scope=CrmVisibility::responsibleScope($auth);$datos=contratos_consultas($pdo)->detalle($contrato_id,$crm_responsible_scope);if(!$datos){header('Location: '.ContratoRoutes::dashboard(['error'=>'contrato_no_encontrado']));exit;}extract($datos,EXTR_SKIP);
+$modulo_asignaciones_activo=modulo_contratos_asignaciones_disponible();$puede_gestionar_asignaciones=$modulo_asignaciones_activo&&contratos_asignaciones_puede_gestionar_contrato($pdo,(int)$user_id,(string)$user_name,$contrato_id);
+$dias_restantes=null;if($contrato['fecha_fin_estimada']){$fin=new DateTimeImmutable($contrato['fecha_fin_estimada']);$hoy=new DateTimeImmutable('today');$dias_restantes=(int)$hoy->diff($fin)->format('%r%a');}
+$valor_equivalente=$contrato['moneda']==='USD'?(float)$contrato['valor_contratado']*(float)$contrato['tipo_cambio']:null;
+$horas_presupuestadas_contrato=(float)($contrato['horas_estimadas']??0);$horas_cargadas_contrato=$modulo_asignaciones_activo?contratos_asignaciones_horas_cargadas_contrato($pdo,$contrato_id):0;$porcentaje_horas_contrato=$modulo_asignaciones_activo?contratos_asignaciones_porcentaje_uso($horas_cargadas_contrato,$horas_presupuestadas_contrato):null;
+$economia_repo=contratos_economia_repository($pdo);$economia_disponible=$economia_repo->schemaDisponible();$resumen_economico_operativo=$economia_disponible?contratos_economia_service($pdo)->resumenContrato($contrato_id,false):null;
+require dirname(__DIR__,3).'/views/contratos/detalle.php';

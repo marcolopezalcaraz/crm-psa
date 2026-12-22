@@ -1,0 +1,17 @@
+{
+    "name": "russell-bedford-paraguay/crm",
+    "description": "Plataforma de gestión comercial, contractual y operativa de Russell Bedford Paraguay",
+    "type": "project",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": ">=8.0",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "phpmailer/phpmailer": "^6.10"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

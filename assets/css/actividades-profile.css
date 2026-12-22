@@ -1,0 +1,329 @@
+.russell-top5-animated {
+    color: #fff !important;
+    background: linear-gradient(270deg, #00aed2, #324693, #945295, #eb9326, #939598, #00b9b1, #00aed2);
+    background-size: 1200% 1200%;
+    animation: rb-gradient 10s ease infinite;
+    border: none;
+}
+@keyframes rb-gradient {
+    0% {background-position:0% 50%}
+    16% {background-position:20% 50%}
+    33% {background-position:40% 50%}
+    50% {background-position:60% 50%}
+    66% {background-position:80% 50%}
+    83% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+}
+
+.profile-filter-form label {
+    color: #44506b;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.profile-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-filter-button {
+    align-items: center;
+    display: inline-flex;
+    height: 38px;
+    justify-content: center;
+    margin: 0 !important;
+    min-width: 96px;
+}
+
+.profile-filter-help {
+    align-items: center;
+    background: #fff8e6;
+    border: 1px solid #f6d991;
+    border-radius: 6px;
+    color: #8a6412;
+    display: flex;
+    font-size: .75rem;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 8px 10px;
+}
+
+.profile-table-actions-heading {
+    color: #667085;
+    font-size: .72rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+}
+
+.profile-table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.profile-table-toolbar .dt-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profile-table-toolbar .dt-button.profile-report-button {
+    align-items: center;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+    color: #fff !important;
+    display: inline-flex;
+    font-size: .78rem;
+    gap: 6px;
+    height: 34px;
+    margin: 0;
+    padding: 0 12px;
+}
+
+.profile-table-toolbar .profile-report-button--excel { background: #1f8f5f !important; }
+.profile-table-toolbar .profile-report-button--pdf { background: #d94b45 !important; }
+.profile-table-toolbar .profile-report-button--email { background: #00a8c8 !important; }
+.profile-table-toolbar .dt-button.profile-report-button:hover,
+.profile-table-toolbar .dt-button.profile-report-button:focus { filter: brightness(.92); }
+
+.activity-type-badge {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .68rem;
+    font-weight: 700;
+    gap: 5px;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+.activity-type-badge--regular {
+    background: #eef2fb;
+    border-color: #d9e0f2;
+    color: #324693;
+}
+
+.activity-type-badge--contract {
+    background: #e8f8fb;
+    border-color: #b9e7ef;
+    color: #08798d;
+}
+
+.activity-contract-code {
+    color: #252951;
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .profile-filter-actions,
+    .profile-table-toolbar,
+    .profile-table-toolbar .dt-buttons { justify-content: stretch; }
+    .profile-filter-button,
+    .profile-table-toolbar .dt-button.profile-report-button { flex: 1 1 auto; }
+}
+
+/* Hover effects para las cards - SIMPLIFICADOS */
+.dashboard-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12) !important;
+}
+
+.dashboard-card:hover .card-body {
+    background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(248,249,250,0.98));
+}
+
+.dashboard-card:hover .card-icon {
+    transform: scale(1.05);
+}
+
+/* Efectos específicos por tipo de card */
+.card-horas:hover {
+    border-left-color: #00aed2 !important;
+}
+
+.card-actividades:hover {
+    border-left-color: #324693 !important;
+}
+
+.card-clientes:hover {
+    border-left-color: #945295 !important;
+}
+
+.card-dias:hover {
+    border-left-color: #eb9326 !important;
+}
+
+.card-extras:hover {
+    border-left-color: #dc3545 !important;
+}
+
+/* Mejoras adicionales para hover - SIMPLIFICADAS */
+.dashboard-card:hover .text-primary,
+.dashboard-card:hover .text-success,
+.dashboard-card:hover .text-info,
+.dashboard-card:hover .text-warning {
+    transform: scale(1.02);
+}
+
+/* Tooltips personalizados */
+.custom-tooltip {
+    position: relative;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.custom-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Ocultar tooltips de cards no hovered */
+.dashboard-card.custom-tooltip:not(:hover) .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* Responsive para tooltips */
+@media (max-width: 768px) {
+    .tooltip-text {
+        width: 180px;
+        margin-left: -90px;
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .tooltip-text {
+        width: 160px;
+        margin-left: -80px;
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+}
+
+/* Animación para los iconos */
+.card-icon {
+    transition: transform 0.3s ease;
+}
+
+/* Efectos específicos por tipo de card */
+.card-horas:hover {
+    border-left-color: #00aed2 !important;
+}
+
+.card-actividades:hover {
+    border-left-color: #324693 !important;
+}
+
+.card-clientes:hover {
+    border-left-color: #945295 !important;
+}
+
+.card-dias:hover {
+    border-left-color: #eb9326 !important;
+}
+
+.card-extras:hover {
+    border-left-color: #dc3545 !important;
+}
+
+
+
+/* Mejoras adicionales para hover */
+.dashboard-card:hover .text-primary,
+.dashboard-card:hover .text-success,
+.dashboard-card:hover .text-info,
+.dashboard-card:hover .text-warning {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Tooltips completamente deshabilitados */
+
+/* Estilos para cuando se alcance la meta */
+.meta-alcanzada {
+    animation: meta-celebracion 2s ease-in-out;
+    box-shadow: 0 0.5rem 1rem rgba(40, 167, 69, 0.3) !important;
+}
+
+@keyframes meta-celebracion {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1.02); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Animación de balanceo solo para el trofeo cuando se alcanza la meta */
+.meta-alcanzada .fa-trophy {
+    animation: trofeo-balanceo 2s ease-in-out infinite !important;
+    transform-origin: center bottom;
+}
+
+@keyframes trofeo-balanceo {
+    0% { transform: rotate(0deg); }
+    15% { transform: rotate(-12deg); }
+    30% { transform: rotate(10deg); }
+    45% { transform: rotate(-8deg); }
+    60% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); }
+    90% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Mantener la animación original para otros iconos */
+.meta-alcanzada .card-icon:not(.fa-trophy) {
+    animation: icono-celebracion 2s ease-in-out infinite !important;
+    transition: none !important;
+}
+
+@keyframes icono-celebracion {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-6deg); }
+    80% { transform: rotate(6deg); }
+    100% { transform: rotate(0deg); }
+}

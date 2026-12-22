@@ -1,0 +1,63 @@
+{
+    "title": "Plataforma de Gestión Comercial, Contractual y Operativa",
+    "name": "russell-bedford-paraguay-plataforma-gestion",
+    "version": "1.5.2",
+    "private": true,
+    "scripts": {
+        "start": "node_modules/.bin/gulp watch"
+    },
+    "description": "Plataforma de gestión comercial, contractual y operativa de Russell Bedford Paraguay.",
+    "keywords": [
+        "crm",
+        "contratos",
+        "operaciones",
+        "actividades",
+        "russell-bedford-paraguay"
+    ],
+    "license": "AGPL-3.0-only",
+    "author": "Marco Lopez",
+    "contributors": [
+        "Russell Bedford Paraguay (RUC 80055013-7)",
+        "Start Bootstrap / David Miller (SB Admin 2, MIT)"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/marcolopezalcaraz/crm-psa.git"
+    },
+    "bugs": {
+        "url": "https://github.com/marcolopezalcaraz/crm-psa/issues"
+    },
+    "homepage": "https://github.com/marcolopezalcaraz/crm-psa",
+    "dependencies": {
+        "@fontsource/lato": "5.1.1",
+        "@fontsource/nunito": "5.1.1",
+        "@fortawesome/fontawesome-free": "5.15.3",
+        "@popperjs/core": "2.11.8",
+        "bootstrap": "4.6.0",
+        "bootstrap5": "npm:bootstrap@5.3.2",
+        "chart.js": "4.6.1",
+        "datatables.net": "1.13.11",
+        "datatables.net-bs4": "1.13.11",
+        "datatables.net-buttons": "2.4.3",
+        "datatables.net-buttons-bs4": "2.4.3",
+        "fontawesome6": "npm:@fortawesome/fontawesome-free@6.0.0",
+        "fullcalendar": "6.1.10",
+        "jquery": "3.6.0",
+        "jquery.easing": "^1.4.1",
+        "jszip": "3.10.1",
+        "pdfmake": "0.1.72"
+    },
+    "devDependencies": {
+        "browser-sync": "2.26.14",
+        "del": "6.0.0",
+        "gulp": "4.0.2",
+        "gulp-autoprefixer": "7.0.1",
+        "gulp-clean-css": "4.3.0",
+        "gulp-header": "2.0.9",
+        "gulp-plumber": "^1.2.1",
+        "gulp-rename": "2.0.0",
+        "gulp-sass": "4.1.0",
+        "gulp-uglify": "3.0.2",
+        "merge-stream": "2.0.0"
+    }
+}
